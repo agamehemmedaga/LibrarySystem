@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://db:5432/library_db
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/library_db}
+    username: ${DB_USERNAME:Library_db}
+    password: ${DB_PASSWORD:db_1212}
   jpa:
     hibernate:
       ddl-auto: update

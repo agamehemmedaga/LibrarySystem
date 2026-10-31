@@ -1,13 +1,16 @@
-version: '3.8'
-
 services:
   app:
     build: .
     container_name: library-app
     ports:
       - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/library_db
+      DB_USERNAME: Library_db
+      DB_PASSWORD: db_1212
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
     image: postgres:16
@@ -17,9 +20,14 @@ services:
       POSTGRES_USER: Library_db
       POSTGRES_PASSWORD: db_1212
     ports:
-    - "5433:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U Library_db -d library_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
   postgres_data:
